@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaunaTerra - Descubra o Mundo dos Animais Terrestres</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-escuro: #2d5016;
+            --verde-medio: #4a7c2c;
+            --verde-claro: #6b9d4a;
+            --marrom: #8b6f47;
+            --marrom-claro: #a68a64;
+            --bege: #f5f1e8;
+            --bege-escuro: #e8dcc4;
+            --branco: #ffffff;
+            --texto: #2c3e20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--texto);
+            background-color: var(--bege);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--branco);
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.7)), 
+                        url('/placeholder.svg?height=600&width=1200') center/cover;
+            color: var(--branco);
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn-primary {
+            background-color: var(--marrom);
+            color: var(--branco);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--marrom-claro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Added carousel styles */
+        .carousel-section {
+            background-color: var(--branco);
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .carousel-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-escuro);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .carousel-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--marrom);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            height: 500px;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--branco);
+            padding: 3rem 2rem 2rem;
+        }
+
+        .carousel-caption h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-caption p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255,255,255,0.9);
+            color: var(--verde-escuro);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--branco);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn-prev {
+            left: 20px;
+        }
+
+        .carousel-btn-next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-indicator.active {
+            background-color: var(--branco);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-escuro);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--marrom);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Catalog Grid */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .animal-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .animal-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: var(--bege-escuro);
+        }
+
+        .animal-info {
+            padding: 1.5rem;
+        }
+
+        .animal-info h3 {
+            font-size: 1.5rem;
+            color: var(--verde-escuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .animal-detail {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+            color: var(--texto);
+            font-size: 0.95rem;
+        }
+
+        .animal-detail svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            background-color: var(--verde-medio);
+            color: var(--branco);
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--branco);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideDown 0.4s;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--branco);
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.5);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .modal-close:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-body h2 {
+            color: var(--verde-escuro);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body h2::after {
+            display: none;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section h3 {
+            color: var(--marrom);
+            font-size: 1.3rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section p {
+            color: var(--texto);
+            line-height: 1.8;
+            margin-left: 1.8rem;
+        }
+
+        .detail-section ul {
+            margin-left: 3rem;
+            color: var(--texto);
+        }
+
+        .detail-section ul li {
+            margin: 0.5rem 0;
+        }
+
+        /* Curiosidades Section */
+        .curiosidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .curiosidade-card {
+            background-color: var(--branco);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--verde-medio);
+        }
+
+        .curiosidade-card h3 {
+            color: var(--verde-escuro);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Contato Section */
+        .contato-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--branco);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--verde-escuro);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--bege-escuro);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-medio);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .animal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% 1rem;
+            }
+
+            .carousel-slide {
+                height: 350px;
+            }
+
+            .carousel-caption h3 {
+                font-size: 1.5rem;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/>
+                    <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="#6b9d4a"/>
+                </svg>
+                FaunaTerra
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#curiosidades">Curiosidades</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <h1>Explore o Reino Animal Terrestre</h1>
+        <p>Descubra a magnificência dos animais que habitam nosso planeta</p>
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+    </section>
+
+    <!-- Added carousel section -->
+    <div class="carousel-section">
+        <div class="carousel-container">
+            <h2 class="carousel-title">Destaques do Reino Animal</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn carousel-btn-prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-btn carousel-btn-next" onclick="changeSlide(1)">❯</button>
+                
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <img src="download.jpeg" alt="Leão Africano">
+                        <div class="carousel-caption">
+                            <h3>Leão Africano - O Rei da Selva</h3>
+                            <p>Símbolo de força e majestade nas savanas africanas</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="_King of the Savana - The Pride of the Giant Elephant_.jpeg" alt="Elefante Africano">
+                        <div class="carousel-caption">
+                            <h3>Elefante Africano - O Gigante Gentil</h3>
+                            <p>O maior animal terrestre com inteligência notável</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="mano.jpeg" alt="Tigre de Bengala">
+                        <div class="carousel-caption">
+                            <h3>Tigre de Bengala - O Predador Listrado</h3>
+                            <p>Beleza e poder nas florestas asiáticas</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="ferocious brown bear.jpeg" alt="Urso Pardo">
+                        <div class="carousel-caption">
+                            <h3>Urso Pardo - O Senhor das Montanhas</h3>
+                            <p>Força bruta e adaptabilidade notáveis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators">
+                    <button class="carousel-indicator active" onclick="goToSlide(0)"></button>
+                    <button class="carousel-indicator" onclick="goToSlide(1)"></button>
+                    <button class="carousel-indicator" onclick="goToSlide(2)"></button>
+                    <button class="carousel-indicator" onclick="goToSlide(3)"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Catálogo de Animais -->
+    <section id="catalogo">
+        <h2>Catálogo de Animais</h2>
+        <div class="animal-grid">
+            <!-- Added real images for each animal -->
+            <!-- Leão Africano -->
+            <div class="animal-card" onclick="openModal('leao')">
+                <img src="download.jpeg" alt="Leão Africano" class="animal-image">
+                <div class="animal-info">
+                    <h3>Leão Africano</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>África Subsaariana</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>190-225 cm • Carnívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+
+            <!-- Elefante Africano -->
+            <div class="animal-card" onclick="openModal('elefante')">
+                <img src="_King of the Savana - The Pride of the Giant Elephant_.jpeg" alt="Elefante Africano" class="animal-image">
+                <div class="animal-info">
+                    <h3>Elefante Africano</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>África Central e Oriental</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>6-7 metros • Herbívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+
+            <!-- Tigre de Bengala -->
+            <div class="animal-card" onclick="openModal('tigre')">
+                <img src="mano.jpeg" alt="Tigre de Bengala" class="animal-image">
+                <div class="animal-info">
+                    <h3>Tigre de Bengala</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>Índia, Bangladesh</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>270-310 cm • Carnívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+
+            <!-- Urso Pardo -->
+            <div class="animal-card" onclick="openModal('urso')">
+                <img src="ferocious brown bear.jpeg" alt="Urso Pardo" class="animal-image">
+                <div class="animal-info">
+                    <h3>Urso Pardo</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>América do Norte, Europa</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>2-2.5 metros • Onívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+
+            <!-- Lobo Cinzento -->
+            <div class="animal-card" onclick="openModal('lobo')">
+                <img src="me oge aos lobos.jpeg" alt="Lobo Cinzento" class="animal-image">
+                <div class="animal-info">
+                    <h3>Lobo Cinzento</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>América do Norte, Eurásia</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>105-160 cm • Carnívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+
+            <!-- Gorila das Montanhas -->
+            <div class="animal-card" onclick="openModal('gorila')">
+                <img src="FUCK.jpeg" alt="Gorila das Montanhas" class="animal-image">
+                <div class="animal-info">
+                    <h3>Gorila das Montanhas</h3>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="https://i.pinimg.com/736x/cd/23/b1/cd23b10c53bf2fa02f0ddd0c5b564081.jpg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>Ruanda, Uganda, Congo</span>
+                    </div>
+                    <div class="animal-detail">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="https://i.pinimg.com/736x/cd/23/b1/cd23b10c53bf2fa02f0ddd0c5b564081.jpg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" fill="#4a7c2c"/>
+                        </svg>
+                        <span>150-180 cm • Herbívoro</span>
+                    </div>
+                    <button class="btn-secondary">Ver mais</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curiosidades -->
+    <section id="curiosidades">
+        <h2>Curiosidades Fascinantes</h2>
+        <div class="curiosidades-grid">
+            <div class="curiosidade-card">
+                <h3>🦁 Rugido Poderoso</h3>
+                <p>O rugido de um leão pode ser ouvido a até 8 km de distância. É uma forma de marcar território e comunicar com outros membros do bando.</p>
+            </div>
+            <div class="curiosidade-card">
+                <h3>🐘 Memória de Elefante</h3>
+                <p>Elefantes têm memória excepcional e podem lembrar de outros elefantes e humanos por décadas. Eles também demonstram empatia e luto.</p>
+            </div>
+            <div class="curiosidade-card">
+                <h3>🐯 Listras Únicas</h3>
+                <p>Cada tigre tem um padrão único de listras, como impressões digitais. Não existem dois tigres com o mesmo padrão.</p>
+            </div>
+            <div class="curiosidade-card">
+                <h3>🐺 Sociedade Complexa</h3>
+                <p>Lobos vivem em grupos familiares complexos chamados alcateias, com hierarquia social bem definida e forte cooperação.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <h2>Entre em Contato</h2>
+        <div class="contato-form">
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 FaunaTerra - Todos os direitos reservados.</p>
+        <p>Site educativo sobre animais terrestres</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="animalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalHeader">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo será inserido dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 4;
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto-play carousel
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Dados completos dos animais com imagens reais
+        const animaisData = {
+            leao: {
+                nome: "Leão Africano",
+                imagem: "",          
+                descricao: "O leão africano (Panthera leo) é conhecido como o 'Rei da Selva' e é um dos maiores felinos do mundo. Vivem em grupos sociais chamados bandos, sendo os únicos felinos verdadeiramente sociais. Os machos são facilmente identificáveis por suas impressionantes jubas.",
+                habitat: "Habitam principalmente as savanas e pradarias da África Subsaariana. Preferem áreas com vegetação esparsa onde podem caçar grandes herbívoros. Atualmente, a maior população vive em parques nacionais e reservas.",
+                curiosidades: [
+                    "Um leão adulto pode comer até 40 kg de carne em uma única refeição",
+                    "Leões passam cerca de 20 horas por dia descansando",
+                    "As leoas são as principais caçadoras do bando",
+                    "Podem correr em velocidades de até 80 km/h em curtas distâncias",
+                    "A juba dos machos indica saúde e força, sendo importante para atrair fêmeas"
+                ],
+                populacao: "Aproximadamente 20.000 a 25.000 indivíduos na natureza",
+                alimentacao: "Carnívoro estrito. Caçam principalmente zebras, gnus, búfalos, girafas e outros grandes mamíferos. Ocasionalmente comem carniça."
+            },
+            elefante: {
+                nome: "Elefante Africano",
+                imagem: "/placeholder.svg?height=300&width=800",
+                descricao: "O elefante africano (Loxodonta africana) é o maior animal terrestre do planeta. São animais altamente inteligentes, com estrutura social matriarcal complexa. Possuem presas de marfim e uma tromba versátil com mais de 40.000 músculos.",
+                habitat: "Encontrados em diversos habitats da África, incluindo savanas, florestas, pântanos e desertos. Necessitam de grandes áreas para migração sazonal em busca de água e alimento.",
+                curiosidades: [
+                    "Podem pesar até 6.000 kg e viver até 70 anos",
+                    "Sua tromba pode levantar até 350 kg e segurar até 8 litros de água",
+                    "Demonstram comportamento de luto pelos membros mortos da manada",
+                    "Comunicam-se através de sons infrassônicos que viajam por quilômetros",
+                    "Consomem cerca de 150 kg de vegetação por dia"
+                ],
+                populacao: "Cerca de 415.000 indivíduos, mas em declínio devido à caça ilegal",
+                alimentacao: "Herbívoro. Alimentam-se de grama, folhas, cascas de árvores, frutas e raízes. Passam até 16 horas por dia comendo."
+            },
+            tigre: {
+                nome: "Tigre de Bengala",
+                imagem: "/placeholder.svg?height=300&width=800",
+                descricao: "O tigre de Bengala (Panthera tigris tigris) é a subespécie de tigre mais numerosa e um dos predadores mais icônicos da Ásia. São animais solitários e territoriais, conhecidos por sua pelagem laranja com listras pretas distintas.",
+                habitat: "Habitam principalmente florestas tropicais e subtropicais, manguezais e pradarias da Índia, Bangladesh, Nepal e Butão. Necessitam de áreas com densa vegetação e acesso a água.",
+                curiosidades: [
+                    "São excelentes nadadores e podem nadar até 6 km",
+                    "Podem saltar até 5 metros de altura e 10 metros de distância",
+                    "Suas mordidas estão entre as mais poderosas de todos os felinos",
+                    "Caçam principalmente ao amanhecer e anoitecer",
+                    "Cada tigre tem um padrão único de listras, como impressões digitais"
+                ],
+                populacao: "Aproximadamente 2.500 a 3.000 tigres de Bengala na natureza",
+                alimentacao: "Carnívoro. Caçam veados, javalis, búfalos e ocasionalmente animais maiores. Um tigre pode comer até 40 kg de carne de uma vez."
+            },
+            urso: {
+                nome: "Urso Pardo",
+                imagem: "/placeholder.svg?height=300&width=800",
+                descricao: "O urso pardo (Ursus arctos) é um dos maiores carnívoros terrestres. São animais poderosos e versáteis, com grande adaptabilidade a diferentes ambientes. Possuem pelagem que varia de marrom claro a quase preto.",
+                habitat: "Encontrados em florestas, tundras alpinas e pradarias da América do Norte, Europa e Ásia. Necessitam de grandes territórios com acesso a fontes de água e alimento abundante.",
+                curiosidades: [
+                    "Podem correr até 55 km/h apesar de seu tamanho",
+                    "Hibernam por até 7 meses em regiões mais frias",
+                    "Possuem olfato excepcional, melhor que cães de caça",
+                    "Podem ficar em pé sobre as patas traseiras para ver melhor",
+                    "Uma única patada pode ser fatal para um alce adulto"
+                ],
+                populacao: "Cerca de 200.000 ursos pardos no mundo, distribuídos em várias subespécies",
+                alimentacao: "Onívoro. Comem peixes (especialmente salmão), frutos, nozes, raízes, insetos, mel e ocasionalmente caçam veados e alces."
+            },
+            lobo: {
+                nome: "Lobo Cinzento",
+                imagem: "/placeholder.svg?height=300&width=800",
+                descricao: "O lobo cinzento (Canis lupus) é o maior membro da família dos canídeos. São animais altamente sociais que vivem e caçam em grupos familiares chamados alcateias. Possuem estrutura social complexa e comunicação sofisticada.",
+                habitat: "Habitam diversos ecossistemas incluindo tundras, florestas, pradarias e montanhas da América do Norte, Europa e Ásia. Necessitam de grandes territórios para caça e reprodução.",
+                curiosidades: [
+                    "Podem viajar até 60 km em um único dia",
+                    "Seu uivo pode ser ouvido a até 10 km de distância",
+                    "Vivem em grupos sociais com hierarquia bem definida",
+                    "Podem correr até 65 km/h em perseguições",
+                    "Formam pares monogâmicos que duram toda a vida"
+                ],
+                populacao: "Aproximadamente 300.000 lobos cinzentos no mundo",
+                alimentacao: "Carnívoro. Caçam cooperativamente alces, veados, caribús e outros ungulados. Também comem pequenos mamíferos e carniça quando necessário."
+            },
+            gorila: {
+                nome: "Gorila das Montanhas",
+                imagem: "/placeholder.svg?height=300&width=800",
+                descricao: "O gorila das montanhas (Gorilla beringei beringei) é uma das duas subespécies do gorila oriental. São os maiores primatas vivos, com machos podendo pesar até 220 kg. Vivem em grupos familiares liderados por um macho dominante de costas prateadas.",
+                habitat: "Habitam florestas montanhosas entre 2.200 e 4.300 metros de altitude nas Montanhas Virunga, na fronteira entre Ruanda, Uganda e República Democrática do Congo.",
+                curiosidades: [
+                    "Compartilham 98,3% do DNA com humanos",
+                    "Podem viver até 40 anos na natureza",
+                    "São principalmente terrestres, mas jovens sobem em árvores",
+                    "Constroem ninhos novos para dormir todas as noites",
+                    "Demonstram emoções complexas incluindo alegria e tristeza"
+                ],
+                populacao: "Cerca de 1.000 indivíduos, uma espécie criticamente ameaçada",
+                alimentacao: "Herbívoro. Alimentam-se principalmente de folhas, brotos, frutas, flores e casca de árvores. Consomem até 30 kg de vegetação por dia."
+            }
+        };
+
+        // Função para abrir modal
+        function openModal(animalId) {
+            const animal = animaisData[animalId];
+            const modal = document.getElementById('animalModal');
+            const modalHeader = document.getElementById('modalHeader');
+            const modalBody = document.getElementById('modalBody');
+
+            // Define imagem de fundo do header
+            modalHeader.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${animal.imagem}')`;
+
+            // Monta o conteúdo do modal
+            modalBody.innerHTML = `
+                <h2>${animal.nome}</h2>
+                
+                <div class="detail-section">
+                    <h3>📖 Descrição</h3>
+                    <p>${animal.descricao}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🏞️ Habitat</h3>
+                    <p>${animal.habitat}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🍽️ Alimentação</h3>
+                    <p>${animal.alimentacao}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 População Estimada</h3>
+                    <p>${animal.populacao}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>✨ Curiosidades</h3>
+                    <ul>
+                        ${animal.curiosidades.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Função para fechar modal
+        function closeModal() {
+            const modal = document.getElementById('animalModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('animalModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Handler do formulário
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            event.target.reset();
+        }
+
+        // Scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
